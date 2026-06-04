@@ -1,0 +1,68 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+coverage/
+coverage.xml
+*.coverage
+*.coveragexml
+
+# Entity Framework
+Migrations/**/*.Designer.cs
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+.cache/
+coverage/
+.nx/
+.tmp/
+out-tsc/
+
+# Package manager
+yarn.lock
+pnpm-lock.yaml
+
+# Docker / local data
+docker-data/
+postgres-data/
+*.pid
+
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# Misc
+*.tmp
+*.temp

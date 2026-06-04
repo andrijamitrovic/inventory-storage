@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="InventoryStorage.Api/InventoryStorage.Api.csproj" />
+  <Project Path="InventoryStorage.Application/InventoryStorage.Application.csproj" />
+  <Project Path="InventoryStorage.Domain/InventoryStorage.Domain.csproj" />
+  <Project Path="InventoryStorage.Infrastructure/InventoryStorage.Infrastructure.csproj" />
+</Solution>
