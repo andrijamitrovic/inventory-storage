@@ -1,3 +1,4 @@
+using InventoryStorage.Domain.Assets;
 using InventoryStorage.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -12,4 +13,6 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     {
         
     }
+
+    public DbSet<AssetItem> AssetItems => Set<AssetItem>();
 }
