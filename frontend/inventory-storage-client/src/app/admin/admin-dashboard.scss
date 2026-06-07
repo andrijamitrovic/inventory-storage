@@ -21,12 +21,21 @@
   display: grid;
   grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
   gap: 24px;
+  margin-bottom: 24px;
 }
 
-.staff-form {
+.content-grid:last-child {
+  margin-bottom: 0;
+}
+
+.entity-form {
   display: grid;
   gap: 16px;
   padding-top: 16px;
+}
+
+mat-card {
+  height: fit-content;
 }
 
 mat-card-header {

@@ -11,7 +11,7 @@
       </mat-card-header>
 
       <mat-card-content>
-        <form [formGroup]="form" (ngSubmit)="createStaff()" class="staff-form">
+        <form [formGroup]="form" (ngSubmit)="createStaff()" class="entity-form">
           <mat-form-field appearance="outline">
             <mat-label>Full name</mat-label>
             <input matInput type="text" formControlName="fullName" />
@@ -78,6 +78,81 @@
               <mat-list-item>
                 <span matListItemTitle>{{ member.fullName }}</span>
                 <span matListItemLine>{{ member.email }}</span>
+              </mat-list-item>
+
+              <mat-divider />
+            }
+          </mat-list>
+        }
+      </mat-card-content>
+    </mat-card>
+  </section>
+  <section class="content-grid">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Create asset item</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="assetForm" (ngSubmit)="createAsset()" class="entity-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput type="text" formControlName="name" />
+
+            @if (assetForm.controls.name.hasError('required')) {
+              <mat-error>Name is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <input matInput type="text" formControlName="category" />
+
+            @if (assetForm.controls.category.hasError('required')) {
+              <mat-error>Category is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="3"></textarea>
+          </mat-form-field>
+
+          @if (assetErrorMessage()) {
+            <p class="error-message">{{ assetErrorMessage() }}</p>
+          }
+
+          <button mat-flat-button type="submit" [disabled]="isCreatingAsset()">
+            {{ isCreatingAsset() ? 'Creating...' : 'Create asset' }}
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Asset catalog</mat-card-title>
+        <button mat-button type="button" (click)="loadAssets()">Refresh</button>
+      </mat-card-header>
+
+      <mat-card-content>
+        @if (isLoadingAssets()) {
+          <div class="loading-state">
+            <mat-spinner diameter="28" />
+          </div>
+        } @else if (assets().length === 0) {
+          <p class="empty-state">No asset items yet.</p>
+        } @else {
+          <mat-list>
+            @for (asset of assets(); track asset.id) {
+              <mat-list-item>
+                <span matListItemTitle>{{ asset.name }}</span>
+                <span matListItemLine>
+                  {{ asset.category }}
+                  @if (asset.description) {
+                    - {{ asset.description }}
+                  }
+                </span>
               </mat-list-item>
 
               <mat-divider />
